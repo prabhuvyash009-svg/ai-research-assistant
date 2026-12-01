@@ -141,9 +141,14 @@ def chat_answer(state: ResearchState):
 
 
 
-def route_query(state: ResearchState):
 
+def route_query(state: ResearchState):
     query = state["messages"][-1].content.lower().strip()
+
+    # Identify greetings at the beginning of a message
+    first_word = query.split(maxsplit=1)[0].strip(".,!?")
+
+    greetings = ["hi", "hey", "hello"]
 
     personal_keywords = [
         "my name",
@@ -154,17 +159,17 @@ def route_query(state: ResearchState):
         "remember that",
         "i am ",
         "i'm ",
-        "hello",
-        "thank you"
+        "thank you",
+        "introduce yourself"
     ]
 
-    if (
-        query in ["hi", "hey", "hello"]
-        or any(word in query for word in personal_keywords)
+    if first_word in greetings or any(
+        word in query for word in personal_keywords
     ):
         return "chat"
 
     return "research"
+
 
 
 # 6. Build LangGraph workflow
